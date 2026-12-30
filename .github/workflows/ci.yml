@@ -178,6 +178,8 @@ jobs:
       run: mix deps.get --check-locked
     - name: Check for unused dependencies
       run: mix deps.unlock --check-unused
+    - name: Check for retired packages and security advisories
+      run: mix hex.audit
     - name: Check code format
       run: mix format --check-formatted
 
